@@ -1,0 +1,215 @@
+
+# ==========================================
+# GENERAL
+# ==========================================
+
+config-version = 2
+
+after-startup-command = [
+    'layout --workspace S --root h_accordion',
+    'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=5.0'
+]
+
+start-at-login = false
+auto-reload-config = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 30
+
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+automatically-unhide-macos-hidden-apps = false
+
+persistent-workspaces = [
+    "B", "G", "T", "I", "S", "W", "M", "O", "V",
+    "1", "2", "3",
+]
+
+on-mode-changed = []
+focus-follows-mouse.enabled = false
+key-mapping.preset = 'qwerty'
+
+
+# ==========================================
+# GAPS
+# ==========================================
+
+gaps.inner.horizontal = 8
+gaps.inner.vertical = 8
+
+gaps.outer.left = 8
+gaps.outer.right = 8
+gaps.outer.top = 8
+gaps.outer.bottom = 0
+
+
+# ==========================================
+# MAIN KEYBINDINGS
+# ==========================================
+
+[mode.main.binding]
+
+# Window navigation
+alt-h = 'focus left'
+alt-j = 'focus down'
+alt-k = 'focus up'
+alt-l = 'focus right'
+
+# Move windows
+alt-shift-h = 'move left'
+alt-shift-j = 'move down'
+alt-shift-k = 'move up'
+alt-shift-l = 'move right'
+
+# Layout switching
+alt-slash = 'layout tiles horizontal vertical'
+alt-comma = 'layout accordion horizontal vertical'
+
+# Resize
+alt-minus = 'resize smart -50'
+alt-equal = 'resize smart +50'
+
+# Toggle floating / tiling
+alt-shift-f = 'layout floating tiling'
+
+# Workspace switching
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+
+alt-b = 'workspace B'
+alt-g = 'workspace G'
+alt-t = 'workspace T'
+alt-i = 'workspace I'
+alt-s = 'workspace S'
+alt-w = 'workspace W'
+alt-m = 'workspace M'
+alt-o = 'workspace O'
+alt-v = 'workspace V'
+
+# Move windows to workspaces
+alt-shift-1 = 'move-node-to-workspace 1'
+alt-shift-2 = 'move-node-to-workspace 2'
+alt-shift-3 = 'move-node-to-workspace 3'
+
+alt-shift-b = 'move-node-to-workspace B'
+alt-shift-g = 'move-node-to-workspace G'
+alt-shift-t = 'move-node-to-workspace T'
+alt-shift-i = 'move-node-to-workspace I'
+alt-shift-s = 'move-node-to-workspace S'
+alt-shift-w = 'move-node-to-workspace W'
+alt-shift-m = 'move-node-to-workspace M'
+alt-shift-o = 'move-node-to-workspace O'
+alt-shift-v = 'move-node-to-workspace V'
+
+# Previous workspace
+alt-tab = 'workspace-back-and-forth'
+
+# Move workspace between monitors
+alt-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+
+# Service mode
+alt-shift-semicolon = 'mode service'
+
+
+# ==========================================
+# SERVICE MODE
+# ==========================================
+
+[mode.service.binding]
+
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+
+# Toggle floating / tiling
+f = ['layout floating tiling', 'mode main']
+
+# Close all other windows
+backspace = ['close-all-windows-but-current', 'mode main']
+
+# Join windows
+alt-shift-h = ['join-with left', 'mode main']
+alt-shift-j = ['join-with down', 'mode main']
+alt-shift-k = ['join-with up', 'mode main']
+alt-shift-l = ['join-with right', 'mode main']
+
+
+# ==========================================
+# APPLICATION AUTO-ASSIGNMENT
+# ==========================================
+
+# Browser
+[[on-window-detected]]
+if.app-name-regex-substring = 'Safari|Google Chrome|Firefox|Arc|Brave Browser|Microsoft Edge'
+run = 'move-node-to-workspace B'
+
+# Ghostty
+[[on-window-detected]]
+if.app-name-regex-substring = 'Ghostty'
+run = 'move-node-to-workspace G'
+
+# Telegram
+[[on-window-detected]]
+if.app-name-regex-substring = 'Telegram'
+run = 'move-node-to-workspace T'
+
+# VS Code
+[[on-window-detected]]
+if.app-id = 'com.microsoft.VSCode'
+run = 'move-node-to-workspace I'
+
+# IntelliJ IDEA
+[[on-window-detected]]
+if.app-name-regex-substring = 'IntelliJ IDEA'
+run = 'move-node-to-workspace I'
+
+# Microsoft Teams
+[[on-window-detected]]
+if.app-name-regex-substring = 'Microsoft Teams'
+run = 'move-node-to-workspace S'
+
+# Microsoft Outlook
+[[on-window-detected]]
+if.app-name-regex-substring = 'Microsoft Outlook'
+run = 'move-node-to-workspace S'
+
+# WhatsApp
+[[on-window-detected]]
+if.app-name-regex-substring = 'WhatsApp'
+run = 'move-node-to-workspace W'
+
+# Spotify
+[[on-window-detected]]
+if.app-name-regex-substring = 'Spotify'
+run = 'move-node-to-workspace M'
+
+# Obsidian
+[[on-window-detected]]
+if.app-name-regex-substring = 'Obsidian'
+run = 'move-node-to-workspace O'
+
+# Viber
+[[on-window-detected]]
+if.app-name-regex-substring = 'Viber'
+run = 'move-node-to-workspace V'
+
+
+# ==========================================
+# FLOATING WINDOWS
+# ==========================================
+
+[[on-window-detected]]
+if.app-id = 'com.apple.Preview'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
